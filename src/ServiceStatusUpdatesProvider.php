@@ -1,7 +1,7 @@
 <?php namespace Matth\EventStack\System\ServiceStatusUpdates;
 
 use Illuminate\Support\ServiceProvider;
-use Matth\EventStack\System\ServiceStatusUpdates\Commands\ServiceStatusUpdatesListener;
+use Matth\EventStack\System\ServiceStatusUpdates\Commands\ListenServiceStatusUpdates;
 
 class ServiceStatusUpdatesProvider extends ServiceProvider
 {
@@ -9,7 +9,7 @@ class ServiceStatusUpdatesProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
-                ServiceStatusUpdatesListener::class,
+                ListenServiceStatusUpdates::class,
             ]);
         }
     }

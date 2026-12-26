@@ -11,7 +11,7 @@ use Matth\EventStack\System\ServiceStatusUpdates\Jobs\BroadcastServiceStatusUpda
 /**
  * Listen for service-status events on s-eventstack-logs and generate a corresponding BroadcastServiceStatusUpdateJob
  */
-class ServiceStatusUpdatesListener extends ArtisanListener
+class ListenServiceStatusUpdates extends ArtisanListener
 {
     use UsesRabbitMq;
 
