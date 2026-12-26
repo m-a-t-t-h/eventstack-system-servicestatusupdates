@@ -1,0 +1,32 @@
+{
+  "name":              "m-a-t-t-h/eventstack-system-servicestatusupdates",
+  "version":           "0.1.0",
+  "authors":           [ { "name": "Matt Hoskison", "email": "matt@hoskison.uk" } ],
+  "autoload":          {
+    "psr-4": {
+      "Matth\\EventStack\\System\\ServiceStatusUpdates\\": "./src"
+    }
+  },
+  "repositories":      [
+    { "type": "path", "url": "../../../packages/m-a-t-t-h/eventstack-common*", "options": { "symlink": true } },
+    { "type": "git", "url": "https://github.com/m-a-t-t-h/eventstack-common" }
+  ],
+  "require":           {
+    "php":                         "^8.5",
+    "vlucas/phpdotenv":            "^5.8",
+    "comlaude/laravel-amqp":       "^2.3",
+    "m-a-t-t-h/eventstack-common": "*",
+    "ext-pcntl":                   "*"
+  },
+  "extra":             {
+    "laravel": {
+      "providers": [
+        "\\Matth\\EventStack\\System\\ServiceStatusUpdates\\ServiceStatusUpdatesProvider"
+      ]
+    }
+  },
+  "minimum-stability": "dev",
+  "require-dev":       {
+    "laravel/laravel": "^13"
+  }
+}
