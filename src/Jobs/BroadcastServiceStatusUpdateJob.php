@@ -2,9 +2,8 @@
 
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Matth\EventStack\Common\Services\RabbitMqLog;
-use Matth\EventStack\System\ServiceStatusUpdates\Events\ServiceStatusUpdateEvent;
 use Matth\EventStack\System\ServiceStatusUpdates\DTO\ServiceStatusUpdateDTO;
+use Matth\EventStack\System\ServiceStatusUpdates\Events\ServiceStatusUpdateEvent;
 
 /**
  * Hand off heartbeat processing to a job
@@ -18,16 +17,18 @@ class BroadcastServiceStatusUpdateJob implements ShouldQueue
     public ServiceStatusUpdateDTO $dto;
     public string                 $hostname;
     public string                 $timestamp;
+    public array                  $headers;
 
-    public function __construct(ServiceStatusUpdateDTO $dto)
+    public function __construct(array $headers, ServiceStatusUpdateDTO $dto)
     {
-        $this->dto = $dto;
+        $this->headers = $headers;
+        $this->dto     = $dto;
     }
 
     public function handle(): void
     {
         // ---- Broadcast to the UI
         //
-        event(new ServiceStatusUpdateEvent($this->dto));
+        event(new ServiceStatusUpdateEvent($this->dto, $this->headers));
     }
 }

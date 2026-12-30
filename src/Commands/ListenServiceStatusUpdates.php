@@ -34,23 +34,22 @@ class ListenServiceStatusUpdates extends ArtisanListener
 
     protected function onLoopRestart(): bool
     {
-        self::printpid("{$this->service_name} running for {$this->listen_timeout}s");
-
         return FALSE;
     }
 
     public function onMessage(array $headers, mixed $payload, string $hostname)
     {
-        if (is_array($payload) && array_key_exists("event", $payload)) switch ($payload["event"]) {
-            case "service-status":
-            {
-                BroadcastServiceStatusUpdateJob::dispatch(new ServiceStatusUpdateDTO()->populate([
-                    "timestamp" => $headers["timestamp_str"],
-                    "event"     => "service-status",
-                    "drone"     => $payload["payload"]["drone"],
-                    "service"   => $payload["payload"]["service"],
-                    "status"    => $payload["payload"]["status"],
-                ]));
+        if (is_array($payload) && array_key_exists("event", $payload)) {
+            if ($payload["event"] === "service-status") {
+                BroadcastServiceStatusUpdateJob::dispatch(
+                    $headers,
+                    new ServiceStatusUpdateDTO()->populate([
+                        "timestamp" => $headers["timestamp_str"],
+                        "event"     => "service-status",
+                        "drone"     => $payload["payload"]["drone"],
+                        "service"   => $payload["payload"]["service"],
+                        "status"    => $payload["payload"]["status"],
+                    ]));
             }
         }
     }
